@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_courrier_form_ai" model="ir.ui.view">
+        <field name="name">courrier.form.ai</field>
+        <field name="model">mails.tracker</field>
+        <field name="inherit_id" ref="mails_tracker.view_mails_tracker_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_similar_mails"
+                        icon="fa-copy"
+                        help="Courriers similaires détectés">
+                    <field string="Similaires" name="similar_mail_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="after">
+                <group string="Résumé Intelligent (IA)" name="resume_ia_group">
+                    <group>
+                        <field name="object_courrier" readonly="1"/>
+                        <field name="service" readonly="1"/>
+                        <field name="ai_nature" readonly="1"/>
+                        <field name="ai_theme" readonly="1"/>
+                        <field name="ai_reception" readonly="1"/>
+                        <field name="ai_deadline" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="resume_ai" readonly="1" nolabel="1" placeholder="Le résumé IA apparaîtra ici après génération..."/>
+                        <div class="mt-2">
+                            <button name="action_generate_summary"
+                                    type="object"
+                                    string="Analyser avec IA"
+                                    class="btn-primary"/>
+                        </div>
+                        <group string="Courriers similaires" name="similar_group"
+                               attrs="{'invisible': [('similar_mail_count', '=', 0)]}">
+                            <field name="similar_mail_ids" nolabel="1">
+                                <tree limit="5">
+                                    <field name="create_date"/>
+                                    <field name="name"/>
+                                    <field name="sender_id"/>
+                                    <field name="mail_status"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

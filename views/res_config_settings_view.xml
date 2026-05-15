@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_courrier_ai_config" model="ir.ui.view">
+        <field name="name">courrier.ai.config.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="99"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="IA Courrier" string="IA Courrier" name="courrier_ai">
+                    <block title="Configuration IA">
+                        <setting id="courrier_ai_api_key">
+                            <field name="courrier_ai_anthropic_api_key" class="w-100"/>
+                            <div class="text-muted mt8">
+                                Clé API Anthropic pour le résumé automatique des courriers.
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
